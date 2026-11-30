@@ -21,14 +21,17 @@ hands back a prioritized fix list.
 | --- | --- |
 | ChatGPT | several sources at once: outside search providers (Microsoft is one), ranked lists, directories and review sites, and your website |
 | Google AI Overviews / AI Mode / Gemini | your Google Business Profile + the local pack |
-| Microsoft Copilot | the Bing ecosystem |
+| Microsoft Copilot | Bing's search service ([Microsoft says](https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access)) |
 | Siri / Apple Maps | Apple Business (formerly Apple Business Connect) |
 
 Ground rules the fixes follow from:
 
 - AI names a **small set** of businesses (2 to 8 per answer when
-  [we asked the ChatGPT app 48 times](https://optimizer.team/resources/chatgpt-local-results)), and
-  often **not** the Google #1. Being *cited* is not the same as being *recommended*.
+  [we asked the ChatGPT app 48 times](https://optimizer.team/resources/chatgpt-local-results)), and a
+  spot in Google's map box doesn't guarantee one: ChatGPT left 13 of the 44 businesses in Google's
+  map box out of all three of its answers
+  ([our check](https://optimizer.team/resources/ai-visibility-checker)). Being *cited* is not the
+  same as being *recommended*.
 - **Reviews can help, and customers see them.** [Google says](https://support.google.com/business/answer/7091)
   more reviews and positive ratings can help a business's local ranking, and ChatGPT's business cards
   can show a rating. Google's tips give no rating or review count to aim for, and OpenAI's help page
