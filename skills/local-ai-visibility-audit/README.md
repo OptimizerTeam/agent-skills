@@ -58,12 +58,8 @@ Or as a Claude Code plugin, inside Claude Code:
 /plugin install local-ai-visibility-audit@optimizer
 ```
 
-Or manually (agent skills live in `~/.claude/skills/` or a project's `.claude/skills/`):
-
-```bash
-git clone https://github.com/OptimizerTeam/agent-skills
-cp -r agent-skills/skills/local-ai-visibility-audit ~/.claude/skills/
-```
+Or by hand: copy this folder, `skills/local-ai-visibility-audit`, into `~/.claude/skills/` or a
+project's `.claude/skills/`.
 
 Then ask your agent to **"run the local-ai-visibility-audit skill for {business} in {city}."** The skill's install
 name was `ai-presence-auditor` until November 2026; if you have that copy, remove it and install this one.
