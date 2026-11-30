@@ -46,6 +46,14 @@ Yelp).
 
 Full guide, with every step done by hand: [AI Visibility Checker](https://optimizer.team/resources/ai-visibility-checker).
 
+## Privacy
+
+The skill is a set of instructions with no server behind it, so Optimizer receives nothing when you
+run it. Your agent does the work. It reads public listings and pages about the business, and, where it
+can, asks the AI assistants you choose (ChatGPT, Perplexity, Gemini, Google's AI, Copilot) the buyer
+questions. Those services handle what's sent to them under their own privacy policies. The skill
+stores nothing; what your agent keeps depends on your agent.
+
 ## About Optimizer
 
 [Optimizer](https://optimizer.team) is an AI agent for local SEO and AI search, for small businesses.
