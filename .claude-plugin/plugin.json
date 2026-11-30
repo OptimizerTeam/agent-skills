@@ -10,6 +10,7 @@
   },
   "homepage": "https://optimizer.team/resources/ai-visibility-checker",
   "repository": "https://github.com/OptimizerTeam/agent-skills",
+  "privacyPolicyUrl": "https://github.com/OptimizerTeam/agent-skills#privacy",
   "license": "MIT",
   "keywords": [
     "ai-visibility",
