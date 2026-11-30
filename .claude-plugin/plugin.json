@@ -1,6 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "local-ai-visibility-audit",
+  "version": "1.0.0",
   "displayName": "AI Presence Auditor",
   "description": "AI visibility audit for a local business: checks whether it gets named when customers ask ChatGPT, Perplexity, Gemini, Google AI Overviews or Copilot who to hire, then returns a prioritized list of fixes.",
   "author": {
