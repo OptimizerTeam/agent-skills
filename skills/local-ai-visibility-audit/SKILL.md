@@ -233,7 +233,9 @@ page holds, in this order:
    ChatGPT, Perplexity, Google AI Overviews and Gemini, and Copilot. A listing is **missing** only
    when your search didn't find it and the owner says they don't have one. If the owner has one you
    couldn't find or read, it's **not checked**, with the search you ran and how to add it; never
-   tell the owner to create a listing they say they have.
+   tell the owner to create a listing they say they have. For an assistant's answers: **good** when
+   it named the business in most of them with the facts right, **needs work** when in some, or with
+   a wrong fact, and **missing** when in none.
 5. **Who AI names instead**: each business the answers named, in how many of them, and why it may
    be named. The why is labeled "a guess" unless the answer itself said it.
 6. **The questions asked**: each question, a one-line summary of the answer, named or not, and the
