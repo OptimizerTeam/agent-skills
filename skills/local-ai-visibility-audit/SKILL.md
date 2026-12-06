@@ -82,9 +82,10 @@ Ask before you read anything about the business, so what you already know can't 
    isn't named, even though you know it exists.
 4. For each question record: is the business named, which businesses are named and in what order,
    which pages the answer drew on, and the date.
-5. Then, separately, look the business up by name ("{business} {town} hours and phone") and note
-   whether the answer quotes its phone, hours and address right. This lookup is a fact check: report
-   it on its own and never count it among the 5 questions.
+5. Then, separately, look the business up by name ("{business} {town} hours and phone") and record
+   the phone, hours and address the answer quotes. After step 3, compare them with the confirmed
+   facts. This lookup is a fact check: report it on its own and never count it among the 5
+   questions.
 
 **Label these answers with the assistant that ran them**, for example "Claude, with web search,
 Dec 5 2026". They are never ChatGPT's, Perplexity's or Google's answers. ChatGPT, Perplexity,
@@ -114,8 +115,9 @@ this check is **not checked** too.
     it and never copy it into a fix.
 - **The Google Business Profile.** Search "{business} {town}". Record what the results show: whether
   a profile turns up, its category, hours, phone, website link, and the rating and review count as
-  shown, with where and when you saw them. If you can't read the profile, mark it **not checked** and
-  say how to add it: a screenshot of the public profile, or of its edit screen.
+  shown, with where and when you saw them. If the search finds no profile, it's **missing**, with the
+  search you ran. If you found one but can't read it, mark it **not checked** and say how to add it:
+  a screenshot of the public profile, or of its edit screen.
 - **Google's map results (the local pack).** If the user shared a screenshot of Google's map box,
   or you can drive a real browser that shows it for "{service}" from the town, record the businesses
   in it, with where and when it was searched. Plain web search doesn't show the map box, so
@@ -170,7 +172,8 @@ confirmed facts only:
    homepage, as text, not inside an image.
 2. **LocalBusiness JSON-LD**, in a `<script type="application/ld+json">` block for the homepage. If
    the site already has `LocalBusiness` markup (often from an SEO plugin or the site builder), tell
-   the owner to correct it there instead of adding a second block.
+   the owner to correct it there instead of adding a second block. If you could read only the raw
+   HTML, say that a plugin or tag manager may add markup you can't see, and to check before pasting.
    - Use the most specific type
      [Google asks for](https://developers.google.com/search/docs/appearance/structured-data/local-business):
      schema.org's [home and construction types](https://schema.org/HomeAndConstructionBusiness)
@@ -178,7 +181,8 @@ confirmed facts only:
      `HousePainter`, `Locksmith` and `MovingCompany`.
    - Fill `name`, `url`, `telephone`, `address`, `openingHoursSpecification`,
      [`areaServed`](https://schema.org/areaServed) with the confirmed towns, and `sameAs` with
-     listing URLs that are clearly this business (same name and phone, or confirmed by the owner).
+     listing URLs that are clearly this business at this location (same name, phone and town or
+     service area, or confirmed by the owner). A listing you aren't sure of stays out of every fix.
    - Leave out a field whose fact isn't confirmed rather than writing a blank into it. If `name`
      or the town is missing, label the block incomplete.
    - Write a street address only if the owner confirmed customers come there. For a service-area
@@ -212,8 +216,10 @@ awards, guarantees or prices unless they confirmed them.
 ### 5. Build the page
 
 Return the result as **one HTML page**: an artifact in Claude's apps, or, in Claude Code and other
-agents, a file named `local-seo-ai-audit-{business-slug}-{YYYY-MM-DD}.html` in the working folder,
-with its path in your reply. Beside it, write a chat summary of three to five lines: the top fix,
+agents, a file named `local-seo-ai-audit-{business-slug}-{town-slug}-{YYYY-MM-DD}.html` in the
+working folder, with its path in your reply. Don't overwrite another run's file; "check again"
+updates its own. If you can make neither an artifact nor a file, give the full page's content in
+chat, each fix in its own code block. Beside it, write a chat summary of three to five lines: the top fix,
 where the business stands, and how to check again. Use the skeleton at the end of this file. The
 page holds, in this order:
 
@@ -243,12 +249,13 @@ page holds, in this order:
 ### 6. "Check again", and adding answers
 
 - **"Check again"** (or "I've added it"): re-read each page a fix was meant for, adding a query
-  string such as `?recheck=2` so a cached copy isn't served. Look for the text you wrote, and for
-  JSON-LD compare the values, not the exact text. Mark each fix **live**, **partly live** (name
+  string such as `?recheck=2` so a cached copy isn't served. Look for the text you wrote, where the
+  fix said it goes (the homepage line must be the first visible line, not only in the title), and
+  for JSON-LD compare the values, not the exact text. Mark each fix **live**, **partly live** (name
   what's missing), **not live yet** (only for a page you read) or **can't check from here**. That
   last one covers JSON-LD a tag manager adds after JavaScript runs, when your tools read only the
-  raw HTML; listings, whose dashboards you can't see (search again and say what shows); and the
-  review request, which only the owner sees. If a page fix isn't live, mention a caching plugin or
+  raw HTML; a listing whose public page you can't find or read (when you can, its public page
+  showing the fix makes it live); and the review request, which only the owner sees. If a page fix isn't live, mention a caching plugin or
   CDN. Rebuild the page with "Re-checked {date}" beside the first date.
 - **A pasted answer**: record it like a step-1 answer, labeled with the assistant the user named
   and "pasted by you, {date}". Update that assistant's row in "Where you stand" and the "Who AI
