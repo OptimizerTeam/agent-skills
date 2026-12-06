@@ -73,17 +73,18 @@ person running it isn't the owner (an employee, a marketer), they answer for the
 
 Ask before you read anything about the business, so what you already know can't color the answers.
 
-1. Write **5 or 6 questions** the way a customer would type or say them, from the service and town
+1. Write **5 questions** the way a customer would type or say them, from the service and town
    only. Mix them: "best {service} in {town}", "who should I call for {problem} in {town}",
-   "emergency {service} near {neighborhood}", "{service} open on weekends in {town}". Add **one**
-   question with the business's name ("{business} {town} hours and phone") to see whether answers
-   quote its facts right.
-2. Put each one to your own web search, as typed, without the business name (except that one
-   question). If you can start a fresh subagent, give it only the questions and have it answer.
+   "emergency {service} near {neighborhood}", "{service} open on weekends in {town}".
+2. Put each one to your own web search, as typed. If you can start a fresh subagent, give it only
+   the questions, not the business, and have it answer.
 3. Answer each from what the search returned, and nothing else. If the business didn't come up, it
    isn't named, even though you know it exists.
 4. For each question record: is the business named, which businesses are named and in what order,
    which pages the answer drew on, and the date.
+5. Then, separately, look the business up by name ("{business} {town} hours and phone") and note
+   whether the answer quotes its phone, hours and address right. This lookup is a fact check: report
+   it on its own and never count it among the 5 questions.
 
 **Label these answers with the assistant that ran them**, for example "Claude, with web search,
 Dec 5 2026". They are never ChatGPT's, Perplexity's or Google's answers. ChatGPT, Perplexity,
@@ -115,10 +116,11 @@ this check is **not checked** too.
   a profile turns up, its category, hours, phone, website link, and the rating and review count as
   shown, with where and when you saw them. If you can't read the profile, mark it **not checked** and
   say how to add it: a screenshot of the public profile, or of its edit screen.
-- **Google's map results (the local pack).** If you can drive a real browser that shows Google's map
-  box for "{service}" from the town, record the businesses in it. Plain web search doesn't show the
-  map box, so otherwise this is **not checked**, and the page tells the owner how to add it: search
-  "{service}" on their phone at the shop and in their farthest town, and screenshot the map box.
+- **Google's map results (the local pack).** If the user shared a screenshot of Google's map box,
+  or you can drive a real browser that shows it for "{service}" from the town, record the businesses
+  in it, with where and when it was searched. Plain web search doesn't show the map box, so
+  otherwise this is **not checked**, and the page tells the owner how to add it: search "{service}"
+  on their phone at the shop and in their farthest town, and screenshot the map box.
   Never estimate a map position, and never report "appeared in web search" as a rank.
 - **Other listings.** Look for the business on **Bing Places, Apple Business, Foursquare and
   Yelp** ("{business} {town}" with each site's name). Record found or not found, the name, address
@@ -146,11 +148,14 @@ Address: {found}. Do customers come there, or is it a service-area business with
 Towns you serve: {found}
 Hours: {found}
 Services: {found}
+Are these listings yours? {listing URLs you weren't sure of}
 ```
 
 Prefill every line from what you read, and name any conflicting values you saw. Then wait for the
-answer. What the owner confirms or corrects becomes **"Facts you confirmed"**, and every fix uses
-only those facts. A fact the owner left out or doesn't know goes into a fix as a visible blank, such
+answer. A line the owner leaves as it is counts as confirmed, except a conflict, the address
+question and an unsure listing: each of those needs an explicit answer, or it stays unconfirmed.
+What the owner confirms or corrects becomes **"Facts you confirmed"**, and every fix uses only
+those facts. A fact the owner left out or doesn't know goes into a fix as a visible blank, such
 as `[YOUR HOURS]`, never as a guess. Never take a fact from a competitor's listing.
 
 ### 4. Write the fixes
@@ -163,21 +168,28 @@ confirmed facts only:
    would say, with the phone ("Emergency plumbing and water heater repair in Cedar Hollow, Elm Park
    and Northgate. Call (555) 010-0134, open 24/7."). Say where it goes: the first visible line of the
    homepage, as text, not inside an image.
-2. **LocalBusiness JSON-LD**, in a `<script type="application/ld+json">` block for the homepage.
+2. **LocalBusiness JSON-LD**, in a `<script type="application/ld+json">` block for the homepage. If
+   the site already has `LocalBusiness` markup (often from an SEO plugin or the site builder), tell
+   the owner to correct it there instead of adding a second block.
    - Use the most specific type
      [Google asks for](https://developers.google.com/search/docs/appearance/structured-data/local-business):
      schema.org's [home and construction types](https://schema.org/HomeAndConstructionBusiness)
      include `Plumber`, `HVACBusiness`, `RoofingContractor`, `Electrician`, `GeneralContractor`,
      `HousePainter`, `Locksmith` and `MovingCompany`.
    - Fill `name`, `url`, `telephone`, `address`, `openingHoursSpecification`,
-     [`areaServed`](https://schema.org/areaServed) with the confirmed towns, and `sameAs` with the
-     listing URLs you found.
+     [`areaServed`](https://schema.org/areaServed) with the confirmed towns, and `sameAs` with
+     listing URLs that are clearly this business (same name and phone, or confirmed by the owner).
+   - Leave out a field whose fact isn't confirmed rather than writing a blank into it. If `name`
+     or the town is missing, label the block incomplete.
    - Write a street address only if the owner confirmed customers come there. For a service-area
      business, give the town, state and ZIP only.
    - No `aggregateRating` or `review`, and nothing that isn't visible on the page.
 3. **A name, address and phone block for every listing**: the exact block to paste, then a row for
    each listing that shows something different, with what it shows now, what it should say, and its
-   URL.
+   URL. For a service-area business the public block is the name, phone and towns served, with no
+   street address: Google asks service-area businesses to
+   [hide their address](https://support.google.com/business/answer/3038177), so a hidden address
+   is not a mismatch.
 4. **The Google Business Profile description**: what the business does, its main services and the
    towns it serves, in plain words. At most 750 characters, with no URLs or HTML, and about the
    business rather than promotions, prices or sales
@@ -212,12 +224,12 @@ page holds, in this order:
 4. **Where you stand**: one row per place, each with a status pill (**good**, **needs work**,
    **missing** or **not checked**), what you saw, and its source and date. The places: your
    website, your Google Business Profile, Google's map results, Bing Places, Apple Business, Yelp,
-   Foursquare, the step-1 answers (labeled with the assistant that gave them, "named in 1 of 6"),
+   Foursquare, the step-1 answers (labeled with the assistant that gave them, "named in 1 of 5"),
    ChatGPT, Perplexity, Google AI Overviews and Gemini, and Copilot.
 5. **Who AI names instead**: each business the answers named, in how many of them, and why it may
    be named. The why is labeled "a guess" unless the answer itself said it.
 6. **The questions asked**: each question, a one-line summary of the answer, named or not, and the
-   pages it drew on.
+   pages it drew on. Then the name lookup on its own line: which facts it quoted right or wrong.
 7. **Everything else**: fixes 4 and on, written out with Copy buttons, then the remaining findings.
 8. **Add another assistant**: "Ask ChatGPT (or Perplexity, Gemini, Copilot) one of the questions
    above, paste its answer here, and say which assistant it came from."
@@ -229,18 +241,20 @@ page holds, in this order:
 ### 6. "Check again", and adding answers
 
 - **"Check again"** (or "I've added it"): re-read each page a fix was meant for, adding a query
-  string such as `?recheck=2` so a cached copy isn't served. Look for the exact text or JSON-LD you
-  wrote, and mark each fix **live**, **partly live** (name what's missing) or **not live yet**. If
-  it isn't there, mention a caching plugin or CDN, and that JSON-LD added by a tag manager doesn't
-  show in the raw HTML. You can't see the owner's listing dashboards; for a listing, search again
-  and say what shows. Rebuild the page with "Re-checked {date}" beside the first date.
+  string such as `?recheck=2` so a cached copy isn't served. Look for the text you wrote, and for
+  JSON-LD compare the values, not the exact text. Mark each fix **live**, **partly live** (name
+  what's missing), **not live yet** (only for a page you read) or **can't check from here**. That
+  last one covers JSON-LD a tag manager adds after JavaScript runs, when your tools read only the
+  raw HTML; listings, whose dashboards you can't see (search again and say what shows); and the
+  review request, which only the owner sees. If a page fix isn't live, mention a caching plugin or
+  CDN. Rebuild the page with "Re-checked {date}" beside the first date.
 - **A pasted answer**: record it like a step-1 answer, labeled with the assistant the user named
   and "pasted by you, {date}". Update that assistant's row in "Where you stand" and the "Who AI
   names instead" table, and rebuild the page.
 
 ## Honesty rules
 
-- **No visibility score.** Report what each answer said, counted ("named in 2 of 6"), never a score,
+- **No visibility score.** Report what each answer said, counted ("named in 2 of 5"), never a score,
   percentage or rank you computed.
 - **Answers vary from run to run.** Say so on the page. One run is a snapshot; the same questions
   asked again later show direction.
@@ -263,8 +277,11 @@ page holds, in this order:
 
 ## Page skeleton
 
-Copy this structure and fill it in. HTML-escape everything inside `<pre>` (`&` as `&amp;`, `<` as
-`&lt;`, `>` as `&gt;`): an unescaped `<script>` block inside `<pre>` vanishes from the page. The
+Copy this structure and fill it in. HTML-escape every value you put on the page (`&` as `&amp;`,
+`<` as `&lt;`, `>` as `&gt;`, `"` as `&quot;` inside attributes), not just the fixes: names, answer
+summaries and listing text come from outside. Inside `<pre>` this also matters for the fix itself:
+an unescaped `<script>` block there vanishes from the page. Link only to `http` or `https` URLs you
+actually read. The
 Copy button copies the unescaped text, and falls back to selecting it where the clipboard is
 blocked.
 
