@@ -225,7 +225,9 @@ page holds, in this order:
    **missing** or **not checked**), what you saw, and its source and date. The places: your
    website, your Google Business Profile, Google's map results, Bing Places, Apple Business, Yelp,
    Foursquare, the step-1 answers (labeled with the assistant that gave them, "named in 1 of 5"),
-   ChatGPT, Perplexity, Google AI Overviews and Gemini, and Copilot.
+   ChatGPT, Perplexity, Google AI Overviews and Gemini, and Copilot. A listing you searched for and
+   didn't find is **missing**, with the search you ran as what you saw; **not checked** is only for a
+   place you couldn't look at.
 5. **Who AI names instead**: each business the answers named, in how many of them, and why it may
    be named. The why is labeled "a guess" unless the answer itself said it.
 6. **The questions asked**: each question, a one-line summary of the answer, named or not, and the
