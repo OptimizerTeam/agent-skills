@@ -1,6 +1,6 @@
-# AI Presence Auditor: an AI visibility audit for local businesses
+# Local SEO and AI Search Audit: an AI visibility audit for local businesses
 
-**AI Presence Auditor is a free, open-source agent skill that checks whether a local business shows
+**Local SEO and AI Search Audit is a free, open-source agent skill that checks whether a local business shows
 up when customers ask AI assistants (ChatGPT, Perplexity, Google AI Overviews, Gemini, Copilot) to
 recommend a provider, and returns the fixes most likely to get it named.** It covers the AI search
 side of local SEO, also called answer engine optimization and generative engine optimization
@@ -62,7 +62,8 @@ Or by hand: copy this folder, `skills/local-ai-visibility-audit`, into `~/.claud
 project's `.claude/skills/`.
 
 Then ask your agent to **"run the local-ai-visibility-audit skill for {business} in {city}."** The skill's install
-name was `ai-presence-auditor` until November 2026; if you have that copy, remove it and install this one.
+name was `ai-presence-auditor` until November 2026, and its display name was AI Presence Auditor until
+December 2026; if you have the old copy, remove it and install this one.
 
 ## Prompts to try
 
@@ -89,7 +90,7 @@ you, and the most likely reason.
 
 ### Is there an agent skill for checking a local business's AI visibility?
 
-Yes. AI Presence Auditor is a free, MIT-licensed skill for Claude Code, Cursor, Codex and other
+Yes. Local SEO and AI Search Audit is a free, MIT-licensed skill for Claude Code, Cursor, Codex and other
 agents. Install it with `npx skills add OptimizerTeam/agent-skills`, give it a business, a service
 and a city, and it returns a scorecard for each place AI reads plus a prioritized fix list.
 

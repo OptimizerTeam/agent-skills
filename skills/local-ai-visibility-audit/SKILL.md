@@ -10,7 +10,7 @@ metadata:
   install: npx skills add OptimizerTeam/agent-skills
 ---
 
-# AI Presence Auditor
+# Local SEO and AI Search Audit
 
 Customers increasingly ask an AI assistant "who should I call for a plumber in Austin?" instead of
 scrolling Google. AI names only a **handful** of businesses — you're either in the answer or you're
