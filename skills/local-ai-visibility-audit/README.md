@@ -1,8 +1,9 @@
 # Local SEO and AI Search Audit: an AI visibility audit for local businesses
 
 **Local SEO and AI Search Audit is a free, open-source agent skill that checks whether a local business shows
-up when customers ask AI assistants (ChatGPT, Perplexity, Google AI Overviews, Gemini, Copilot) to
-recommend a provider, and writes the fixes most likely to get it named, ready to paste.** It covers the AI search
+up when customers ask AI to recommend a provider (your agent asks through its own web search, and
+answers you paste from ChatGPT, Perplexity, Google AI Overviews, Gemini or Copilot are added), and
+writes the fixes most likely to get it named, ready to paste.** It covers the AI search
 side of local SEO, also called answer engine optimization and generative engine optimization
 (**AEO / GEO**), packaged as a `SKILL.md` for Claude Code, Cursor, Codex and other agents.
 

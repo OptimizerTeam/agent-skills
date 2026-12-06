@@ -34,9 +34,10 @@ Run an AI visibility audit for {business}, a {service} in {city}. Website: {url}
 
 ### [local-ai-visibility-audit](./skills/local-ai-visibility-audit)
 
-Checks whether a local or home-service business shows up when customers ask AI assistants (ChatGPT,
-Perplexity, Google AI, Gemini, Copilot) to recommend a provider, then writes the top fixes, ready to
-paste, across the places AI reads (Google Business Profile, Bing Places, Apple Business, Foursquare,
+Checks whether a local or home-service business shows up when customers ask AI to recommend a
+provider (your agent asks through its own web search; paste answers from ChatGPT, Perplexity, Google
+AI, Gemini or Copilot to add them), then writes the top fixes, ready to paste, across the places AI
+reads (Google Business Profile, Bing Places, Apple Business, Foursquare,
 Yelp).
 
 **Use when:**

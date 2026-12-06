@@ -115,9 +115,8 @@ this check is **not checked** too.
     it and never copy it into a fix.
 - **The Google Business Profile.** Search "{business} {town}". Record what the results show: whether
   a profile turns up, its category, hours, phone, website link, and the rating and review count as
-  shown, with where and when you saw them. If the search finds no profile, it's **missing**, with the
-  search you ran. If you found one but can't read it, mark it **not checked** and say how to add it:
-  a screenshot of the public profile, or of its edit screen.
+  shown, with where and when you saw them. If you can't find or read one, say how to add it: a link
+  to the profile, or a screenshot of it.
 - **Google's map results (the local pack).** If the user shared a screenshot of Google's map box,
   or you can drive a real browser that shows it for "{service}" from the town, record the businesses
   in it, with where and when it was searched. Plain web search doesn't show the map box, so
@@ -150,7 +149,7 @@ Address: {found}. Do customers come there, or is it a service-area business with
 Towns you serve: {found}
 Hours: {found}
 Services: {found}
-Are these listings yours? {listing URLs you weren't sure of}
+Listings: I found {listings}. Are these yours? Which others do you have: a Google Business Profile, Bing Places, Apple Business, Yelp, Foursquare?
 ```
 
 Prefill every line from what you read, and name any conflicting values you saw. Then wait for the
@@ -231,9 +230,10 @@ page holds, in this order:
    **missing** or **not checked**), what you saw, and its source and date. The places: your
    website, your Google Business Profile, Google's map results, Bing Places, Apple Business, Yelp,
    Foursquare, the step-1 answers (labeled with the assistant that gave them, "named in 1 of 5"),
-   ChatGPT, Perplexity, Google AI Overviews and Gemini, and Copilot. A listing you searched for and
-   didn't find is **missing**, with the search you ran as what you saw; **not checked** is only for a
-   place you couldn't look at.
+   ChatGPT, Perplexity, Google AI Overviews and Gemini, and Copilot. A listing is **missing** only
+   when your search didn't find it and the owner says they don't have one. If the owner has one you
+   couldn't find or read, it's **not checked**, with the search you ran and how to add it; never
+   tell the owner to create a listing they say they have.
 5. **Who AI names instead**: each business the answers named, in how many of them, and why it may
    be named. The why is labeled "a guess" unless the answer itself said it.
 6. **The questions asked**: each question, a one-line summary of the answer, named or not, and the
@@ -302,8 +302,8 @@ blocked.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{Business}: local SEO and AI search check, {date}</title>
 <style>
-:root{--ink:#17211f;--muted:#5b6662;--paper:#f4f3ee;--card:#fff;--line:#dedcd1;--good:#2e7d4f;--good-bg:#e4f0e8;--work:#8a5a12;--work-bg:#f6ebda;--miss:#b3392c;--miss-bg:#fbeae7;--none:#5b6662;--none-bg:#ecebe6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
-@media (prefers-color-scheme:dark){:root{--ink:#edeae2;--muted:#a9b2ad;--paper:#14201c;--card:#1b2a25;--line:#2c3a34;--good:#6fcb94;--good-bg:#1d3226;--work:#e0a559;--work-bg:#362a16;--miss:#e37b6b;--miss-bg:#3a211c;--none:#a9b2ad;--none-bg:#26322e}}
+:root{--ink:#1f2937;--muted:#4b5563;--paper:#f9fafb;--card:#fff;--line:#e5e7eb;--good:#047857;--good-bg:#d1fae5;--work:#b45309;--work-bg:#fef3c7;--miss:#b91c1c;--miss-bg:#fee2e2;--none:#4b5563;--none-bg:#f3f4f6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+@media (prefers-color-scheme:dark){:root{--ink:#f3f4f6;--muted:#9ca3af;--paper:#111827;--card:#1f2937;--line:#374151;--good:#6ee7b7;--good-bg:#064e3b;--work:#fcd34d;--work-bg:#78350f;--miss:#fca5a5;--miss-bg:#7f1d1d;--none:#d1d5db;--none-bg:#374151}}
 body{margin:0}main{max-width:860px;margin:0 auto;padding:2rem 1.25rem;display:flex;flex-direction:column;gap:1.25rem}
 section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.25rem 1.5rem}
 h1{margin:0;font-size:1.6rem}h2{margin:0 0 .75rem;font-size:1.2rem}h3{margin:0;font-size:1.05rem}.meta,.why,footer{color:var(--muted)}
