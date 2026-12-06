@@ -1,8 +1,9 @@
 # Local SEO and AI Search Audit: an AI visibility audit for local businesses
 
 **Local SEO and AI Search Audit is a free, open-source agent skill that checks whether a local business shows
-up when customers ask AI assistants (ChatGPT, Perplexity, Google AI Overviews, Gemini, Copilot) to
-recommend a provider, and returns the fixes most likely to get it named.** It covers the AI search
+up when customers ask AI to recommend a provider (your agent asks through its own web search, and
+answers you paste from ChatGPT, Perplexity, Google AI Overviews, Gemini or Copilot are added), and
+writes the fixes most likely to get it named, ready to paste.** It covers the AI search
 side of local SEO, also called answer engine optimization and generative engine optimization
 (**AEO / GEO**), packaged as a `SKILL.md` for Claude Code, Cursor, Codex and other agents.
 
@@ -13,7 +14,7 @@ AI names only a handful of businesses — **you're either in the answer or you'r
 is no single place to optimize: ChatGPT draws on **several sources at once** (search providers, ranked
 lists, directories and review sites, your website), while Google's AI (AI Overviews, Gemini) leans on
 your **Google Business Profile**. This skill audits where you stand across all of those surfaces and
-hands back a prioritized fix list.
+hands back the top fixes, written and ready to paste.
 
 ## How AI picks local businesses
 
@@ -81,10 +82,14 @@ Why does AI recommend {competitor} instead of {business} for {service} in {city}
 
 ## Usage
 
-Give it your business name, primary service, city / service area, website, and 2–3 competitors. It
-runs representative buyer prompts across AI assistants, diagnoses the surfaces AI pulls from, and
-returns a prioritized fix list ranked by impact × effort — plus which competitor AI names instead of
-you, and the most likely reason.
+Give it your business name, website, town and main service (competitors are optional). It asks
+customers' questions through your agent's own web search, reads your website, Google profile and
+listings, and confirms your phone, address, towns, hours and services with you once. Then it returns
+one page: the top fixes written from those facts with Copy buttons (homepage first line,
+LocalBusiness JSON-LD, name/address/phone for every listing, Google profile description, FAQ
+answers, a review request), a status for each place, and which competitor AI names instead of you,
+with the likely reason labeled as a guess. Paste an answer from ChatGPT, Perplexity, Gemini or
+Copilot to add that assistant, and say "check again" after a fix to re-read the live page.
 
 ## Questions people ask
 
@@ -92,7 +97,7 @@ you, and the most likely reason.
 
 Yes. Local SEO and AI Search Audit is a free, MIT-licensed skill for Claude Code, Cursor, Codex and other
 agents. Install it with `npx skills add OptimizerTeam/agent-skills`, give it a business, a service
-and a city, and it returns a scorecard for each place AI reads plus a prioritized fix list.
+and a city, and it returns one page: a status for each place AI reads and the top fixes written out.
 
 ### Does ChatGPT use Google Business Profile to recommend local businesses?
 

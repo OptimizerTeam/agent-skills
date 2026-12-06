@@ -1,9 +1,10 @@
 # Agent skills for local SEO and AI search
 
 **Local SEO and AI Search Audit is a free, open-source (MIT) agent skill that runs an AI visibility
-audit for a local business.** It checks whether the business gets named when customers ask ChatGPT, Perplexity,
-Gemini, Google's AI Overviews or Copilot who to hire, then returns a prioritized list of fixes. It
-works in Claude Code, Cursor, Codex and any other agent that loads `SKILL.md` skills. Published by
+audit for a local business.** It reads the business's website, Google profile and listings, asks
+customers' questions through your agent's own web search to see who gets named, confirms your facts
+once, then hands back one page with the top fixes written and ready to paste. Answers from ChatGPT,
+Perplexity, Gemini or Copilot count when you paste them in. It works in Claude Code, Cursor, Codex and any other agent that loads `SKILL.md` skills. Published by
 **[Optimizer](https://optimizer.team)** (optimizer.team).
 
 [![skills.sh](https://skills.sh/b/OptimizerTeam/agent-skills)](https://skills.sh/OptimizerTeam/agent-skills)
@@ -33,9 +34,10 @@ Run an AI visibility audit for {business}, a {service} in {city}. Website: {url}
 
 ### [local-ai-visibility-audit](./skills/local-ai-visibility-audit)
 
-Checks whether a local or home-service business shows up when customers ask AI assistants (ChatGPT,
-Perplexity, Google AI, Gemini, Copilot) to recommend a provider, then returns a prioritized list of
-fixes across the places AI reads (Google Business Profile, Bing Places, Apple Business, Foursquare,
+Checks whether a local or home-service business shows up when customers ask AI to recommend a
+provider (your agent asks through its own web search; paste answers from ChatGPT, Perplexity, Google
+AI, Gemini or Copilot to add them), then writes the top fixes, ready to paste, across the places AI
+reads (Google Business Profile, Bing Places, Apple Business, Foursquare,
 Yelp).
 
 **Use when:**
@@ -49,10 +51,13 @@ Full guide, with every step done by hand: [AI Visibility Checker](https://optimi
 ## Privacy
 
 The skill is a set of instructions with no server behind it, so Optimizer receives nothing when you
-run it. Your agent does the work. It reads public listings and pages about the business, and, where it
-can, asks the AI assistants you choose (ChatGPT, Perplexity, Gemini, Google's AI, Copilot) the buyer
-questions. Those services handle what's sent to them under their own privacy policies. The skill
-stores nothing; what your agent keeps depends on your agent.
+run it. Your agent does the work. It reads public listings and pages about the business, asks the buyer
+questions through its own web search, and reads any answers you paste from other assistants
+(ChatGPT, Perplexity, Gemini, Google's AI, Copilot). Your agent's search provider and any assistant
+you ask handle what's sent to them under their own privacy policies. The skill stores nothing on a
+server. It writes its result as one page: an artifact in Claude's apps, or an HTML file in your
+working folder in Claude Code and other agents. What your agent keeps beyond that depends on your
+agent.
 
 ## About Optimizer
 

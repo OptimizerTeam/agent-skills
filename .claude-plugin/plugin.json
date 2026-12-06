@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "local-ai-visibility-audit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Local SEO and AI Search Audit",
-  "description": "Free and open source, no API key. Audits a local business's Google profile, listings, website and AI visibility: whether it gets named when customers ask ChatGPT, Perplexity, Gemini, Google AI Overviews or Copilot who to hire. Returns a prioritized list of fixes.",
+  "description": "Free and open source, no API key, nothing to paste. Checks a local business's website, Google profile, listings and who AI names when customers ask who to hire, confirms the owner's facts once, then writes the top fixes on one page, ready to paste: the homepage first line, LocalBusiness schema, listing details, the Google profile description, FAQ answers and a review request.",
   "author": {
     "name": "Optimizer Team, Inc.",
     "url": "https://optimizer.team"
