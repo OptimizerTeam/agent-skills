@@ -1,7 +1,7 @@
 # Agent skills for local SEO and AI search
 
-**AI Presence Auditor is a free, open-source (MIT) agent skill that runs an AI visibility audit for a
-local business.** It checks whether the business gets named when customers ask ChatGPT, Perplexity,
+**Local SEO and AI Search Audit is a free, open-source (MIT) agent skill that runs an AI visibility
+audit for a local business.** It checks whether the business gets named when customers ask ChatGPT, Perplexity,
 Gemini, Google's AI Overviews or Copilot who to hire, then returns a prioritized list of fixes. It
 works in Claude Code, Cursor, Codex and any other agent that loads `SKILL.md` skills. Published by
 **[Optimizer](https://optimizer.team)** (optimizer.team).
