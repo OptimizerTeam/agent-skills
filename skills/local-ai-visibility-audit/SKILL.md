@@ -7,7 +7,6 @@ metadata:
   author: optimizer-team
   homepage: https://optimizer.team/resources/ai-visibility-checker
   repository: https://github.com/OptimizerTeam/agent-skills
-  install: npx skills add OptimizerTeam/agent-skills
 ---
 
 # Local SEO and AI Search Audit
