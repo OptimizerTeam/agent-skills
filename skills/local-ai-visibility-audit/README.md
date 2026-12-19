@@ -64,6 +64,9 @@ Do I show up when someone asks ChatGPT for a {service} in {city}? My business is
 Why does AI recommend {competitor} instead of {business} for {service} in {city}?
 ```
 
+Our [Claude SEO tools guide](https://optimizer.team/resources/best-claude-seo-tool) shows how a
+plumber can compare Claude's answers to the same question before and after a website change.
+
 ## How it works
 
 Give it your business name, website, town and main service. Competitors are optional.
