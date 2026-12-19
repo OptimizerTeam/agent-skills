@@ -9,22 +9,16 @@ Perplexity, Gemini or Copilot count when you paste them in. It works in Claude C
 
 [![skills.sh](https://skills.sh/b/OptimizerTeam/agent-skills)](https://skills.sh/OptimizerTeam/agent-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Works with Claude Code, Cursor and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-informational)](#install)
+[![Works with Claude Code, Cursor and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-informational)](#setup)
 
-## Install
+## Setup
 
-```bash
-npx skills add OptimizerTeam/agent-skills
-```
+- [Cursor, Codex, Claude Code and other agents on skills.sh](https://www.skills.sh/optimizerteam/agent-skills/local-ai-visibility-audit)
+- [Manual setup for Claude Code](https://optimizer.team/resources/ai-visibility-checker#the-free-tool-local-seo-and-ai-search-audit)
+- [Claude Code marketplace guide](https://code.claude.com/docs/en/discover-plugins#add-a-marketplace)
+  for the `OptimizerTeam/agent-skills` repository and the `local-ai-visibility-audit@optimizer` plugin.
 
-Or as a Claude Code plugin, inside Claude Code:
-
-```text
-/plugin marketplace add OptimizerTeam/agent-skills
-/plugin install local-ai-visibility-audit@optimizer
-```
-
-Then ask your agent:
+## Try the audit
 
 ```text
 Run an AI visibility audit for {business}, a {service} in {city}. Website: {url}.

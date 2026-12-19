@@ -44,27 +44,13 @@ Ground rules the fixes follow from:
 - **Honest reality check:** AI-sourced recommendations are still a small share of local demand today
   versus the Google local pack and the phone. A growing edge, not the whole game.
 
-## Install
+## Setup
 
-Via [skills.sh](https://skills.sh/OptimizerTeam/agent-skills):
+- [Cursor, Codex, Claude Code and other agents on skills.sh](https://www.skills.sh/optimizerteam/agent-skills/local-ai-visibility-audit)
+- [Manual setup and Claude Code marketplace options](https://github.com/OptimizerTeam/agent-skills#setup)
 
-```bash
-npx skills add OptimizerTeam/agent-skills
-```
-
-Or as a Claude Code plugin, inside Claude Code:
-
-```text
-/plugin marketplace add OptimizerTeam/agent-skills
-/plugin install local-ai-visibility-audit@optimizer
-```
-
-Or by hand: copy this folder, `skills/local-ai-visibility-audit`, into `~/.claude/skills/` or a
-project's `.claude/skills/`.
-
-Then ask your agent to **"run the local-ai-visibility-audit skill for {business} in {city}."** The skill's install
-name was `ai-presence-auditor` until November 2026, and its display name was AI Presence Auditor until
-December 2026; if you have the old copy, remove it and install this one.
+This skill was previously called AI Presence Auditor (`ai-presence-auditor`). Its current name is
+`local-ai-visibility-audit`.
 
 ## Prompts to try
 
@@ -95,9 +81,9 @@ Copilot to add that assistant, and say "check again" after a fix to re-read the 
 
 ### Is there an agent skill for checking a local business's AI visibility?
 
-Yes. Local SEO and AI Search Audit is a free, MIT-licensed skill for Claude Code, Cursor, Codex and other
-agents. Install it with `npx skills add OptimizerTeam/agent-skills`, give it a business, a service
-and a city, and it returns one page: a status for each place AI reads and the top fixes written out.
+Yes. Local SEO and AI Search Audit is a free, MIT-licensed skill for Claude Code, Cursor, Codex and
+other agents. Give it a business, a service and a city. It returns one page with a status for each
+place AI reads and the top fixes written out.
 
 ### Does ChatGPT use Google Business Profile to recommend local businesses?
 

@@ -7,7 +7,6 @@ metadata:
   author: optimizer-team
   homepage: https://optimizer.team/resources/ai-visibility-checker
   repository: https://github.com/OptimizerTeam/agent-skills
-  install: npx skills add OptimizerTeam/agent-skills
 ---
 
 # Local SEO and AI Search Audit
@@ -76,8 +75,8 @@ Ask before you read anything about the business, so what you already know can't 
 1. Write **5 questions** the way a customer would type or say them, from the service and town
    only. Mix them: "best {service} in {town}", "who should I call for {problem} in {town}",
    "emergency {service} near {neighborhood}", "{service} open on weekends in {town}".
-2. Put each one to your own web search, as typed. If you can start a fresh subagent, give it only
-   the questions, not the business, and have it answer.
+2. Put each one to your own web search, as typed. Don't add the business's name, website or anything
+   else you know about it to the search.
 3. Answer each from what the search returned, and nothing else. If the business didn't come up, it
    isn't named, even though you know it exists.
 4. For each question record: is the business named, which businesses are named and in what order,
@@ -288,11 +287,11 @@ page holds, in this order:
 
 ## Page skeleton
 
-Copy this structure and fill it in. HTML-escape every value you put on the page (`&` as `&amp;`,
-`<` as `&lt;`, `>` as `&gt;`, `"` as `&quot;` inside attributes), not just the fixes: names, answer
-summaries and listing text come from outside. Inside `<pre>` this also matters for the fix itself:
-an unescaped `<script>` block there vanishes from the page. Link only to `http` or `https` URLs you
-actually read. The
+Copy this structure and fill it in. HTML-escape every value you put on the page (ampersands,
+less-than and greater-than signs, and double quotes inside attributes), not just the fixes: names,
+answer summaries and listing text come from outside. Inside `<pre>` this also matters for the fix
+itself: an unescaped `<script>` block there vanishes from the page. Link only to `http` or `https`
+URLs you actually read. The
 Copy button copies the unescaped text, and falls back to selecting it where the clipboard is
 blocked.
 
@@ -376,7 +375,7 @@ function copyFix(button) {
 function selectText(button, pre) {
   const range = document.createRange();
   range.selectNodeContents(pre);
-  const selection = window.getSelection();
+  const selection = getSelection();
   selection.removeAllRanges();
   selection.addRange(range);
   button.textContent = "Selected: press Ctrl+C or Cmd+C";
